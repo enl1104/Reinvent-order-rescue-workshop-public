@@ -23,8 +23,11 @@ if (ENABLED) {
 
   provider = new NodeTracerProvider({
     resource: resourceFromAttributes({
-      'service.name': 'order-rescue-agent',
+      'service.name': process.env.WORKSHOP_SERVICE_NAME || 'order-rescue-agent',
       'service.namespace': process.env.SERVICE_NAMESPACE || 'order-rescue',
+      ...(process.env.WORKSHOP_COMPUTER_NAME && {
+        'host.name': process.env.WORKSHOP_COMPUTER_NAME,
+      }),
       'service.version': '2.0',
       'deployment.platform': process.env.DEPLOY_PLATFORM || 'local',
       'cloud.provider': 'aws',
