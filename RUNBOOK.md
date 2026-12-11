@@ -82,7 +82,7 @@ bash scripts/setup.sh
 
 `setup.sh` **auto-generates a fun seat name** (press Enter to accept, or type your
 own), then asks for this laptop's **Dynatrace tenant id** and an **ingest token**
-(scope `openTelemetryTrace.ingest`), verifies the token, and writes a git-ignored
+(platform scope `openpipeline:traces:ingest` or Classic scope `openTelemetryTrace.ingest`), verifies the token, and writes a git-ignored
 `.env`. The header is stored URL-encoded (`Api-Token%20dt0c01...`) — setup.sh
 handles the encoding; don't hand-edit a raw space in.
 
@@ -192,7 +192,7 @@ account: `bash scripts/teardown.sh --all --role --yes`.
 |---|---|
 | `no AWS credentials` | `aws configure` or `aws sso login`, then retry |
 | `LANE is not set` | run `bash scripts/setup.sh`, or add `LANE=...` to `.env` |
-| Dynatrace token rejected (HTTP 401/403) | token lacks `openTelemetryTrace.ingest`, or wrong tenant id |
+| Dynatrace token rejected (HTTP 401/403) | token lacks the required trace ingest scope or belongs to another tenant |
 | No spans in Dynatrace | tracing only turns on when `OTEL_EXPORTER_OTLP_TRACES_ENDPOINT` is set; re-run `setup.sh` with a tenant |
 | Page works, reads still 3 after "fix" | the deploy didn't pick up the edit — confirm `app/flow.js` changed and `deploy.sh` finished with a new URL/version |
 | `'node' / 'zip' not found` | install the missing prerequisite (see above) |

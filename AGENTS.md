@@ -1,4 +1,4 @@
-# AGENTS.md — Order Rescue Lite (`lambda-web/`)
+# AGENTS.md — Order Rescue Lite
 
 Instructions for an AI coding agent (KiroCrew, Kiro, Claude Code, Codex, Cursor, …)
 walking a person through this demo. Everything needed is in this folder. Human-facing
@@ -63,12 +63,12 @@ Dynatrace from the terminal.
 ## 2. Configure this laptop (the person runs this)
 
 ```bash
-cd lambda-web
-bash scripts/setup.sh
+bash scripts/setup.sh # from the workshop checkout
 ```
 
 It generates a seat name (the `LANE`) and asks for the Dynatrace tenant id and an
-ingest token with scope `openTelemetryTrace.ingest`. It checks the token, then writes the
+ingest token with scope `openpipeline:traces:ingest` (platform) or
+`openTelemetryTrace.ingest` (Classic). It checks the token, then writes the
 git-ignored `.env`. Without a tenant the app still runs, with tracing off.
 
 ## 3a. Run locally (real Bedrock, no AWS deploy)
@@ -147,7 +147,7 @@ bash scripts/teardown.sh --all --role --yes # every seat + the shared role (end 
 | `ExpiredToken` / `no AWS credentials` | sign in again, then retry (Bedrock needs it locally too) |
 | `AccessDeniedException` from Bedrock | model not enabled in this account/region, or the role lacks `bedrock:InvokeModel` |
 | No spans in Dynatrace, app works | OTel export errors are **silent**. Check `.env` has `OTEL_EXPORTER_OTLP_TRACES_ENDPOINT`, then query spans (step 4). In the UI, check the tenant, the app (AI Observability, not a dashboard), and the timeframe |
-| Token rejected (401/403) | token lacks `openTelemetryTrace.ingest`, or wrong tenant; re-run `setup.sh`. The header must be URL-encoded (`Api-Token%20…`) |
+| Token rejected (401/403) | token has the wrong trace ingest scope or belongs to another tenant; re-run `setup.sh`. The header must be URL-encoded (`Api-Token%20…`) |
 | `port 8080 is used by another program` | `start-local.sh` only stops this app; free the port or set `PORT=` |
 | Reads still 3 after the fix | the edit wasn't saved, or the app wasn't restarted/redeployed |
 | KiroCrew / `kiro-cli` fails with `MONTHLY_REQUEST_COUNT` | the Kiro account hit its monthly limit; `kiro-cli logout` then `kiro-cli login` with another account |
