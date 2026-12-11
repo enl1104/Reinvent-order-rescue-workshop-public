@@ -23,19 +23,7 @@ It teaches three things working together:
 The same Node app runs **locally** (loopback only) and **in AWS** on a
 **Lambda Web Function** (Node.js 24). No servers, no containers, no SAM.
 
-> **Running the guided demo (one or more laptops)? See [RUNBOOK.md](RUNBOOK.md)**
-> — or [QUICKSTART.md](QUICKSTART.md) to test the whole loop in ~5 minutes.
-> Both are safe to hand to any AI assistant.
->
-> **Using an AI agent?** Open this folder in it and say *"walk me through the demo"*.
-> [AGENTS.md](AGENTS.md) tells the agent how to run it locally or on AWS, verify it,
-> reset it, and clean up.
-
-For live mode, use your own AWS credentials and Dynatrace environment. Set
-`AWS_EXPECTED_ACCOUNT_ID` in your local `.env` to verify the active AWS account.
-Set your Dynatrace endpoint and ingest header in the same file, or run setup to
-configure them interactively. The Node.js laptop workflow does not use EC2
-instance IDs.
+> **Start here: [Run the workshop on your laptop](QUICKSTART.md).** The guide covers AWS login, Claude Haiku 4.5 access, Dynatrace token scopes, Kiro Crew, and the presenter flow. For fleet or deployment options, see [RUNBOOK.md](RUNBOOK.md).
 
 ## Architecture
 
@@ -66,26 +54,7 @@ npm test
 
 ## Run it for real (Claude on Bedrock)
 
-Needs AWS credentials in your shell (`aws sso login`, `AWS_PROFILE`, env vars) and
-access to the Bedrock model in your region.
-
-```bash
-cd app
-MODEL_MODE=bedrock AWS_REGION=us-east-1 npm start
-```
-
-Still 3 reads — the defect is in the code, not the model.
-
-### See the trace in Dynatrace (optional)
-
-```bash
-export OTEL_EXPORTER_OTLP_TRACES_ENDPOINT=https://TENANT.live.dynatrace.com/api/v2/otlp/v1/traces
-export OTEL_EXPORTER_OTLP_TRACES_HEADERS='Authorization=Api-Token%20dt0c01.XXXXXXXX'
-```
-
-Use an ingest token with scope `openTelemetryTrace.ingest`. One trace per request:
-`invoke_agent` → two `chat` spans → one `execute_tool` → **three** `orders.lookup`
-spans. (Mind the `%20` — OTEL header values are URL-encoded; a literal space 401s.)
+Follow the [live setup in QUICKSTART.md](QUICKSTART.md#2-confirm-aws-access-before-the-demo). The setup script accepts either a Dynatrace platform token with `openpipeline:traces:ingest` or a Classic API token with `openTelemetryTrace.ingest`. Open the URL that the local launch script prints and ask the agent.
 
 ## The exercise
 

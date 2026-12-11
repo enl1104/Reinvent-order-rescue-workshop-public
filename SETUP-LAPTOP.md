@@ -92,7 +92,7 @@ dtctl config use-context "workshop"
 dtctl auth whoami --plain      # should print your identity
 ```
 
-> **Token scopes.** The workshop *ingest* token needs `openTelemetryTrace.ingest`.
+> **Token scopes.** The workshop *ingest* token needs `openpipeline:traces:ingest` (platform) or `openTelemetryTrace.ingest` (Classic).
 > For dtctl / the KiroCrew Dynatrace app to *read* data, add read scopes
 > (storage/query, settings read). See
 > https://github.com/dynatrace-oss/dtctl/blob/main/docs/TOKEN_SCOPES.md
@@ -141,7 +141,7 @@ bash scripts/deploy.sh     # builds + deploys; prints your public URL
 | `node -v` below 20 | `brew upgrade node` |
 | `kiro-cli` not logged in (`kirocrew doctor`) | `kiro-cli login` |
 | KiroCrew Dynatrace app won't connect | wrong environment URL or token lacks read scopes (step 5) |
-| Dynatrace ingest token rejected (HTTP 401/403) | token missing `openTelemetryTrace.ingest`, or wrong tenant id |
+| Dynatrace ingest token rejected (HTTP 401/403) | token lacks the required trace ingest scope or belongs to another tenant |
 | `dtctl: command not found` | binary not on PATH — check `/usr/local/bin/dtctl` or `~/bin` |
 | `dtctl` 401/403 | `dtctl config set-credentials "workshop" --token "$DYNATRACE_API_TOKEN"` again; check scopes |
 | No spans in Dynatrace | tracing only turns on when `OTEL_EXPORTER_OTLP_TRACES_ENDPOINT` is set — re-run `scripts/setup.sh` with your tenant |
